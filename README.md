@@ -170,7 +170,16 @@ wx.cloud.init({
 
 ## 截图预览
 
-（可自行添加截图）
+![39b010c421ab6e2804ad0b21986fe4bb](https://github.com/user-attachments/assets/334488a4-4973-4554-857d-3d1d76552c47)
+![c3990e65f23a7c7f4eb12a3097d68b1e](https://github.com/user-attachments/assets/37b3a237-c3e7-4484-97f5-c3ff7ff53d13)
+![2def8d2e1bb78f16ee6d5a220b00b106](https://github.com/user-attachments/assets/d640183c-e28a-4142-bdab-85918a59e8d9)
+![bdf7e7ec37d257fb8b518bd3d9b474b9](https://github.com/user-attachments/assets/7af8d132-1cf0-4495-811c-482c2d379021)
+![6d58f5a72ebd348dfb36b7f845ad2c6e](https://github.com/user-attachments/assets/59dcc027-3f78-48aa-b662-5b9da79fab50)
+![a36ab172927a178e684895645e4f53f1](https://github.com/user-attachments/assets/a88bfc94-a9db-4425-b5c6-1c69aaa6fabf)
+![4a9f028c63a9c7d4a96116166c686e7f](https://github.com/user-attachments/assets/d878e8eb-b0e9-443b-847d-5ec8706d8bd2)
+![61b982593f2bf76eca0ac8f56ecbb6b9](https://github.com/user-attachments/assets/7ddb8a5b-6ab2-4a8b-ad7d-c6d0cacd08fb)
+![4ac669a0b41e3b393874e6db974db7dd](https://github.com/user-attachments/assets/0a00196a-a9b3-4025-9791-334dd1d9d5d7)
+
 
 ## 常见问题
 

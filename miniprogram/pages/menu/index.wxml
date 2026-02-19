@@ -1,0 +1,217 @@
+<wxs module="utils">
+module.exports = {
+  isSelected: function(selectedSpecs, specName) {
+    for (var i = 0; i < selectedSpecs.length; i++) {
+      if (selectedSpecs[i].name === specName) return true;
+    }
+    return false;
+  }
+}
+</wxs>
+
+<view class="page">
+  <!-- 打烊提示 -->
+  <view class="closed-banner" wx:if="{{!isOpen}}">
+    <text>店铺已打烊，暂停接单</text>
+  </view>
+
+  <!-- 营销活动横幅 -->
+  <view class="promo-banner" wx:if="{{promo && (promo.fullReduce.enabled || promo.secondHalf.enabled || promo.newUser.enabled)}}">
+    <text wx:if="{{promo.fullReduce.enabled}}">满{{promo.fullReduce.threshold}}减{{promo.fullReduce.discount}}</text>
+    <text wx:if="{{promo.secondHalf.enabled}}">第二份半价</text>
+    <text wx:if="{{promo.newUser.enabled && isNewUser}}">新客立减{{promo.newUser.discount}}元</text>
+  </view>
+
+  <!-- 店铺头部 -->
+  <view class="shop-header">
+    <view class="shop-info-row" bindtap="showShopInfoPopup">
+      <view class="shop-logo">
+        <image wx:if="{{shopInfo && shopInfo.logo}}" src="{{shopInfo.logo}}" mode="aspectFill"></image>
+        <text wx:else>{{shopName[0] || '店'}}</text>
+      </view>
+      <view class="shop-detail">
+        <view class="shop-name">{{shopName}}</view>
+        <view class="shop-meta">
+          <text class="shop-status {{isOpen ? 'open' : 'closed'}}">{{isOpen ? '营业中' : '已打烊'}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="shop-notice" wx:if="{{shopInfo && shopInfo.announcement}}">
+      <text class="notice-tag">公告</text>
+      <text class="notice-text">{{shopInfo.announcement}}</text>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="product-section">
+    <!-- 常点商品 -->
+    <view class="frequent-section" wx:if="{{frequentProducts.length > 0}}">
+      <view class="section-title">常点</view>
+      <scroll-view class="frequent-scroll" scroll-x>
+        <view class="frequent-item" wx:for="{{frequentProducts}}" wx:key="_id" bindtap="quickAdd" data-product="{{item}}">
+          <image src="{{item.image || '/images/default.png'}}" mode="aspectFill"></image>
+          <text class="frequent-name">{{item.name}}</text>
+          <text class="frequent-price">¥{{item.price}}</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading-container" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 商品列表 -->
+    <view class="product-list" wx:if="{{!loading}}">
+      <view class="product-card {{item.stock === 0 ? 'sold-out' : ''}}" wx:for="{{products}}" wx:key="_id" bindtap="showProductDetail" data-product="{{item}}">
+        <image class="product-image" src="{{item.image || '/images/default.png'}}" mode="aspectFill"></image>
+        <view class="sold-out-tag" wx:if="{{item.stock === 0}}">售罄</view>
+        <view class="fav-icon {{item.isFav ? 'active' : ''}}" catchtap="toggleFav" data-id="{{item._id}}">{{item.isFav ? '❤️' : '🤍'}}</view>
+        <view class="product-content">
+          <view class="product-name">{{item.name}}</view>
+          <view class="product-desc" wx:if="{{item.specs && item.specs.length > 0}}">可选规格</view>
+          <view class="product-sales">
+            <text>月售 {{item.sales || 0}}</text>
+            <text class="stock-low" wx:if="{{item.stock > 0 && item.stock <= 5}}">仅剩{{item.stock}}份</text>
+          </view>
+          <view class="product-bottom">
+            <view class="product-price">
+              <text class="price-symbol">¥</text>
+              <text class="price-value">{{item.price}}</text>
+            </view>
+            <view class="btn-add {{item.stock === 0 ? 'disabled' : ''}}" catchtap="quickAdd" data-product="{{item}}">
+              <text>+</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{!loading && products.length === 0}}">
+      <text class="empty-icon">🍜</text>
+      <text class="empty-text">暂无商品</text>
+    </view>
+  </view>
+
+  <!-- 悬浮购物车球 -->
+  <view class="cart-ball-wrap" wx:if="{{cartCount > 0}}" bindtap="toggleCart">
+    <view class="cart-ball">
+      <text class="cart-ball-icon">🛒</text>
+      <text class="cart-ball-price">¥{{cartTotal}}</text>
+      <view class="cart-ball-badge">{{cartCount}}</view>
+    </view>
+  </view>
+
+  <!-- 底部购物栏 -->
+  <view class="cart-bar" wx:if="{{cartCount > 0}}">
+    <view class="cart-info" bindtap="toggleCart">
+      <text class="cart-total">¥{{cartTotal}}</text>
+      <text class="cart-discount" wx:if="{{discount > 0}}">已优惠¥{{discount}}</text>
+    </view>
+    <view class="cart-submit-btn {{!isOpen ? 'disabled' : ''}}" bindtap="goCheckout">去结算</view>
+  </view>
+
+  <!-- 规格选择弹窗（每个规格可设置数量） -->
+  <view class="modal-mask" wx:if="{{showDetail}}" bindtap="closeDetail"></view>
+  <view class="spec-modal {{showDetail && currentProduct ? 'show' : ''}}">
+    <block wx:if="{{currentProduct}}">
+      <view class="spec-modal-header">
+        <image class="spec-product-image" src="{{currentProduct.image || '/images/default.png'}}" mode="aspectFill"></image>
+        <view class="spec-product-info">
+          <view class="spec-product-name">{{currentProduct.name}}</view>
+          <view class="spec-product-price">¥{{currentProduct.price}}</view>
+        </view>
+        <view class="spec-modal-close" bindtap="closeDetail">×</view>
+      </view>
+      <view class="spec-modal-body">
+        <view class="spec-section" wx:if="{{specsWithQty && specsWithQty.length > 0}}">
+          <view class="spec-title">选择规格</view>
+          <view class="spec-list">
+            <view class="spec-row" wx:for="{{specsWithQty}}" wx:key="name">
+              <view class="spec-row-left">
+                <text class="spec-name">{{item.name}}</text>
+                <text class="spec-price">+¥{{item.price}}</text>
+              </view>
+              <view class="spec-row-right">
+                <view class="spec-qty-btn {{item.quantity <= 0 ? 'disabled' : ''}}" catchtap="changeSpecQty" data-index="{{index}}" data-type="minus">-</view>
+                <text class="spec-qty-num">{{item.quantity}}</text>
+                <view class="spec-qty-btn" catchtap="changeSpecQty" data-index="{{index}}" data-type="plus">+</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="spec-modal-footer">
+        <view class="spec-total">
+          <text>小计：</text>
+          <text class="spec-total-price">¥{{specTotalPrice}}</text>
+        </view>
+        <view class="spec-confirm-btn" bindtap="confirmAddSpec">加入购物车</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 购物车弹窗 -->
+  <view class="modal-mask" wx:if="{{showCart}}" bindtap="toggleCart"></view>
+  <view class="cart-modal {{showCart ? 'show' : ''}}" wx:if="{{showCart}}">
+    <view class="cart-modal-header">
+      <text class="cart-modal-title">购物车</text>
+      <text class="cart-clear" bindtap="clearCart">清空</text>
+    </view>
+    <scroll-view class="cart-modal-list" scroll-y>
+      <view class="cart-modal-item" wx:for="{{cartList}}" wx:key="key">
+        <image class="cart-item-image" src="{{item.image || '/images/default.png'}}" mode="aspectFill"></image>
+        <view class="cart-item-info">
+          <text class="cart-item-name">{{item.name}}{{item.specName ? '（' + item.specName + '）' : ''}}</text>
+          <text class="cart-item-price">¥{{item.price}}</text>
+        </view>
+        <view class="cart-item-action">
+          <view class="cart-btn minus" bindtap="changeQty" data-key="{{item.key}}" data-type="minus">-</view>
+          <text class="cart-item-qty">{{item.quantity}}</text>
+          <view class="cart-btn plus" bindtap="changeQty" data-key="{{item.key}}" data-type="plus">+</view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="cart-modal-footer">
+      <view class="cart-modal-total">
+        <text class="total-label">合计</text>
+        <text class="total-price">¥{{cartTotal}}</text>
+        <view class="discount-info" wx:if="{{discount > 0}}">
+          <text class="discount-text">{{discountText}}</text>
+        </view>
+        <view class="final-price" wx:if="{{discount > 0}}">
+          <text>实付 ¥{{cartTotal - discount}}</text>
+        </view>
+      </view>
+      <view class="cart-modal-submit" bindtap="goCheckout">立即下单</view>
+    </view>
+  </view>
+
+  <!-- 店铺信息弹窗 -->
+  <view class="modal-mask" wx:if="{{showShopInfo}}" bindtap="closeShopInfo"></view>
+  <view class="shop-modal" wx:if="{{showShopInfo}}">
+    <view class="shop-modal-header">
+      <text class="shop-modal-title">{{shopName}}</text>
+      <text class="shop-modal-close" bindtap="closeShopInfo">×</text>
+    </view>
+    <view class="shop-modal-body">
+      <view class="shop-info-item" wx:if="{{shopInfo.phone}}" bindtap="callPhone">
+        <text class="info-label">联系电话</text>
+        <text class="info-value link">{{shopInfo.phone}}</text>
+      </view>
+      <view class="shop-info-item" wx:if="{{shopInfo.address}}">
+        <text class="info-label">店铺地址</text>
+        <text class="info-value">{{shopInfo.address}}</text>
+      </view>
+      <view class="shop-license" wx:if="{{shopInfo.license}}">
+        <text class="info-label">营业执照</text>
+        <image src="{{shopInfo.license}}" mode="aspectFill" bindtap="previewLicense" data-url="{{shopInfo.license}}"></image>
+      </view>
+      <view class="shop-license" wx:if="{{shopInfo.foodLicense}}">
+        <text class="info-label">食品经营许可证</text>
+        <image src="{{shopInfo.foodLicense}}" mode="aspectFill" bindtap="previewLicense" data-url="{{shopInfo.foodLicense}}"></image>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,384 @@
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.form-input {
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+
+.form-textarea {
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  width: 100%;
+  height: 120rpx;
+  box-sizing: border-box;
+}
+
+/* Logo上传 */
+.logo-upload {
+  width: 160rpx;
+  height: 160rpx;
+  background-color: #f5f5f5;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx dashed #ddd;
+}
+
+.logo-placeholder {
+  color: #999;
+  font-size: 24rpx;
+}
+
+.logo-preview {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.logo-preview image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 16rpx;
+}
+
+.logo-delete {
+  color: #ff4d4f;
+  font-size: 24rpx;
+}
+
+.password-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.password-hint {
+  font-size: 28rpx;
+  color: #999;
+  letter-spacing: 4rpx;
+}
+
+.password-change {
+  color: #ff6b35;
+  font-size: 26rpx;
+  padding: 10rpx 20rpx;
+  border: 1rpx solid #ff6b35;
+  border-radius: 20rpx;
+}
+
+/* 开关项 */
+.switch-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.switch-item:last-child {
+  border-bottom: none;
+}
+
+.pay-tip {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+/* 资质证照 */
+.license-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.license-item:last-child {
+  border-bottom: none;
+}
+
+.license-label {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.license-upload {
+  width: 120rpx;
+  height: 120rpx;
+  background-color: #f5f5f5;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 26rpx;
+}
+
+.license-preview {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.license-preview image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+}
+
+.license-delete {
+  color: #ff4d4f;
+  font-size: 24rpx;
+}
+
+.qrcode-section {
+  margin-top: 40rpx;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+  text-align: left;
+}
+
+.qrcode-placeholder {
+  width: 300rpx;
+  height: 300rpx;
+  background-color: #f5f5f5;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8rpx;
+  color: #999;
+}
+
+.qrcode-tip {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 20rpx;
+}
+
+.logout-btn {
+  text-align: center;
+  color: #ff4d4f;
+  font-size: 28rpx;
+  margin-top: 60rpx;
+  padding: 30rpx;
+}
+
+/* 离线通知设置 */
+.notify-tip {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+}
+
+.notify-help {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 10rpx;
+  line-height: 1.6;
+}
+
+.subscribe-btn {
+  margin-top: 24rpx;
+  background-color: #ff6b35;
+  color: #fff;
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+.subscribe-btn.subscribed {
+  background-color: #52c41a;
+}
+
+.notify-help {
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 16rpx;
+}
+
+/* 营销活动 */
+.promo-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.promo-item:last-child {
+  border-bottom: none;
+}
+
+.promo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.promo-config {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 8rpx;
+}
+
+.promo-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.promo-row input {
+  width: 100rpx;
+  text-align: center;
+  border-bottom: 2rpx solid #ff6b35;
+  padding: 8rpx 0;
+  font-size: 28rpx;
+  color: #ff6b35;
+}
+
+.promo-tip {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 底部导航 */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110rpx;
+  background-color: #fff;
+  display: flex;
+  border-top: 1rpx solid #eee;
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.nav-item.active {
+  color: #ff6b35;
+}
+
+.nav-icon {
+  font-size: 40rpx;
+  margin-bottom: 6rpx;
+}
+
+/* 修改密码弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 100;
+}
+
+.password-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  background-color: #fff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  z-index: 101;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #999;
+  line-height: 1;
+}
+
+.modal-body {
+  padding: 30rpx;
+}
+
+.modal-body .form-item {
+  margin-bottom: 24rpx;
+}
+
+.modal-body .form-item:last-child {
+  margin-bottom: 0;
+}
+
+.modal-body .form-label {
+  font-size: 26rpx;
+  margin-bottom: 12rpx;
+}
+
+.modal-body .form-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.modal-footer {
+  display: flex;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.modal-footer .btn-cancel,
+.modal-footer .btn-confirm {
+  flex: 1;
+  text-align: center;
+  padding: 28rpx;
+  font-size: 30rpx;
+}
+
+.modal-footer .btn-cancel {
+  color: #666;
+  border-right: 1rpx solid #f5f5f5;
+}
+
+.modal-footer .btn-confirm {
+  color: #ff6b35;
+  font-weight: 500;
+}

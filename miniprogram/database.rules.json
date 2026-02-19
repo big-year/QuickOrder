@@ -1,0 +1,28 @@
+{
+  "shops": {
+    "read": true,
+    "write": "doc.ownerOpenid == auth.openid",
+    "fields": {
+      "passwordHash": {
+        "read": false,
+        "write": "doc.ownerOpenid == auth.openid"
+      },
+      "passwordSalt": {
+        "read": false,
+        "write": "doc.ownerOpenid == auth.openid"
+      },
+      "ownerOpenid": {
+        "read": false,
+        "write": "doc.ownerOpenid == auth.openid || !doc.ownerOpenid"
+      }
+    }
+  },
+  "products": {
+    "read": true,
+    "write": "get('database.shops.' + resource.shopId).ownerOpenid == auth.openid"
+  },
+  "orders": {
+    "read": "doc.customerOpenid == auth.openid || get('database.shops').data[0].ownerOpenid == auth.openid",
+    "write": "doc.customerOpenid == auth.openid"
+  }
+}

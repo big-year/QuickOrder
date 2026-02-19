@@ -1,0 +1,329 @@
+.product-list {
+  padding: 20rpx;
+  padding-bottom: 250rpx;
+}
+
+.product-card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.product-image {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 8rpx;
+  background-color: #f5f5f5;
+}
+
+.product-info {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.product-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.product-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.product-price {
+  font-size: 28rpx;
+  color: #ff6b35;
+}
+
+.product-sales {
+  font-size: 22rpx;
+  color: #999;
+  margin-left: 16rpx;
+}
+
+.product-stock {
+  font-size: 22rpx;
+  color: #666;
+  margin-left: 16rpx;
+  background-color: #f0f0f0;
+  padding: 2rpx 10rpx;
+  border-radius: 4rpx;
+}
+
+.product-stock.low {
+  color: #ff4d4f;
+  background-color: #fff0f0;
+}
+
+.product-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.spec-tag {
+  font-size: 20rpx;
+  color: #666;
+  background-color: #f5f5f5;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+}
+
+.product-actions {
+  display: flex;
+  align-items: center;
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 10rpx;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 16rpx;
+  width: 100%;
+  padding-top: 20rpx;
+  margin-top: 16rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.btn-soldout {
+  flex: 1;
+  text-align: center;
+  color: #ff4d4f;
+  font-size: 26rpx;
+  padding: 12rpx 0;
+  background-color: #fff0f0;
+  border-radius: 8rpx;
+}
+
+.btn-restock {
+  flex: 1;
+  text-align: center;
+  color: #22c55e;
+  font-size: 26rpx;
+  padding: 12rpx 0;
+  background-color: #f0fdf4;
+  border-radius: 8rpx;
+}
+
+.btn-edit {
+  flex: 1;
+  text-align: center;
+  color: #666;
+  font-size: 26rpx;
+  padding: 12rpx 0;
+  background-color: #f5f5f5;
+  border-radius: 8rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+}
+
+.btn-add {
+  position: fixed;
+  bottom: 140rpx;
+  left: 20rpx;
+  right: 20rpx;
+  background-color: #ff6b35;
+  color: #fff;
+  text-align: center;
+  padding: 24rpx 0;
+  border-radius: 8rpx;
+  font-size: 32rpx;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 100;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  z-index: 101;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.form-input {
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+
+.image-upload {
+  width: 150rpx;
+  height: 150rpx;
+  background-color: #f5f5f5;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.image-upload image {
+  width: 100%;
+  height: 100%;
+  border-radius: 8rpx;
+}
+
+/* 规格管理 */
+.spec-list {
+  margin-bottom: 16rpx;
+}
+
+.spec-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f5f5f5;
+  padding: 16rpx 20rpx;
+  border-radius: 8rpx;
+  margin-bottom: 10rpx;
+  font-size: 26rpx;
+}
+
+.spec-remove {
+  color: #ff4d4f;
+  font-size: 36rpx;
+  padding: 0 10rpx;
+}
+
+.spec-add {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.spec-name-input {
+  flex: 2;
+}
+
+.spec-price-input {
+  flex: 1;
+}
+
+.btn-spec-add {
+  background-color: #ff6b35;
+  color: #fff;
+  padding: 16rpx 24rpx;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  white-space: nowrap;
+}
+
+.spec-tip {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+.stock-tip {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+.modal-buttons {
+  display: flex;
+  margin-top: 40rpx;
+}
+
+.btn-cancel, .btn-save {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  border-radius: 8rpx;
+  font-size: 30rpx;
+}
+
+.btn-cancel {
+  background-color: #f5f5f5;
+  color: #666;
+  margin-right: 20rpx;
+}
+
+.btn-save {
+  background-color: #ff6b35;
+  color: #fff;
+}
+
+.btn-delete {
+  text-align: center;
+  color: #ff4d4f;
+  font-size: 28rpx;
+  margin-top: 30rpx;
+  padding-top: 30rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+/* 底部导航 */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110rpx;
+  background-color: #fff;
+  display: flex;
+  border-top: 1rpx solid #eee;
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.nav-item.active {
+  color: #ff6b35;
+}
+
+.nav-icon {
+  font-size: 40rpx;
+  margin-bottom: 6rpx;
+}

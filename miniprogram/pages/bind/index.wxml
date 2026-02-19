@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="bind-container">
+    <!-- 加载中 -->
+    <block wx:if="{{loading}}">
+      <view class="bind-icon">⏳</view>
+      <view class="bind-title">加载中...</view>
+    </block>
+
+    <!-- 已有店铺，验证密码 -->
+    <block wx:elif="{{hasShop}}">
+      <view class="bind-icon">🔐</view>
+      <view class="bind-title">输入管理密码</view>
+      <view class="shop-name-display">{{shopName}}</view>
+      <input class="password-input" type="text" password="{{true}}" placeholder="请输入密码" bindinput="onPasswordInput" value="{{password}}" />
+      <view class="btn-primary" bindtap="verifyPassword">确认绑定</view>
+      <view class="bind-tip">绑定后此微信自动登录管理端</view>
+    </block>
+
+    <!-- 首次使用，创建店铺 -->
+    <block wx:else>
+      <view class="bind-icon">🏪</view>
+      <view class="bind-title">首次使用，请设置店铺信息</view>
+
+      <view class="form-item">
+        <text class="form-label">店铺名称</text>
+        <input class="form-input" placeholder="如：老王炒面" bindinput="onShopNameInput" value="{{newShopName}}" />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">管理密码</text>
+        <input class="form-input" type="text" password="{{true}}" placeholder="设置管理密码（至少4位）" bindinput="onPasswordInput" value="{{password}}" />
+      </view>
+
+      <view class="btn-primary" bindtap="createShop">创建店铺</view>
+      <view class="bind-tip">密码用于登录老板后台，请牢记</view>
+    </block>
+  </view>
+</view>

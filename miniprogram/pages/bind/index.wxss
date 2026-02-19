@@ -1,0 +1,72 @@
+.bind-container {
+  padding: 100rpx 40rpx;
+  text-align: center;
+}
+
+.bind-icon {
+  font-size: 100rpx;
+  margin-bottom: 40rpx;
+}
+
+.bind-title {
+  font-size: 34rpx;
+  font-weight: 500;
+  margin-bottom: 40rpx;
+}
+
+.shop-name-display {
+  font-size: 28rpx;
+  color: #ff6b35;
+  background-color: #fff7ed;
+  padding: 16rpx 30rpx;
+  border-radius: 30rpx;
+  margin-bottom: 40rpx;
+  display: inline-block;
+}
+
+.password-input {
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 30rpx;
+  font-size: 32rpx;
+  margin-bottom: 40rpx;
+  text-align: center;
+}
+
+.bind-tip {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 40rpx;
+}
+
+/* 首次设置 */
+.setup-section {
+  margin-top: 60rpx;
+  padding-top: 60rpx;
+  border-top: 1rpx solid #eee;
+}
+
+.setup-title {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 30rpx;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+  text-align: left;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.form-input {
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}

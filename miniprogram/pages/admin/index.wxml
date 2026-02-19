@@ -1,0 +1,127 @@
+<view class="container">
+  <!-- 营业状态栏 -->
+  <view class="status-bar {{isOpen ? 'open' : 'closed'}}" bindtap="toggleShopStatus">
+    <view class="status-info">
+      <text class="status-dot"></text>
+      <text class="status-text">{{isOpen ? '营业中' : '已打烊'}}</text>
+    </view>
+    <text class="status-btn">{{isOpen ? '点击打烊' : '点击开店'}}</text>
+  </view>
+
+  <!-- 今日统计 -->
+  <view class="stats-bar">
+    <view class="stat-item" bindtap="viewReport">
+      <view class="stat-value">¥{{todayTotal}}</view>
+      <view class="stat-label">今日营业额</view>
+    </view>
+    <view class="stat-item" bindtap="viewReport">
+      <view class="stat-value">{{todayCount}}</view>
+      <view class="stat-label">订单数</view>
+    </view>
+    <view class="stat-item" bindtap="goCustomerView">
+      <view class="stat-value">👁</view>
+      <view class="stat-label">顾客视角</view>
+    </view>
+  </view>
+
+  <!-- Tab切换 -->
+  <view class="tabs">
+    <view class="tab {{currentTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-tab="0">
+      待处理 ({{pendingCount}})
+    </view>
+    <view class="tab {{currentTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-tab="1">
+      已完成
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <view class="order-card card" wx:for="{{orders}}" wx:key="_id">
+      <view class="order-header">
+        <view class="header-left">
+          <text class="pickup-no">{{item.pickupNo}}</text>
+          <text class="pickup-method {{item.pickupMethod}}">{{item.pickupMethod === 'dine' ? '堂食' : '自取'}}</text>
+        </view>
+        <text class="order-time">{{item.timeStr}}</text>
+      </view>
+      <view class="order-items">
+        <view wx:for="{{item.items}}" wx:key="index" wx:for-item="prod" class="order-item-row">
+          <text>{{prod.name}}{{prod.specName ? '（' + prod.specName + '）' : ''}} ×{{prod.quantity}}</text>
+        </view>
+      </view>
+      <view class="order-remark" wx:if="{{item.remark}}">备注: {{item.remark}}</view>
+      <view class="order-rating" wx:if="{{item.rating}}">
+        <text class="rating-icon">{{item.rating === 'good' ? '👍' : '👎'}}</text>
+        <text class="rating-text">{{item.rating === 'good' ? '好评' : '差评'}}</text>
+      </view>
+      <view class="order-footer">
+        <text class="order-price">¥{{item.totalPrice}}</text>
+        <!-- 待处理订单 -->
+        <view class="btn-complete" wx:if="{{currentTab === 0}}" bindtap="completeOrder" data-id="{{item._id}}">完成</view>
+        <!-- 已完成订单 -->
+        <text class="status-done" wx:if="{{currentTab === 1}}">✓ 已完成</text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{orders.length === 0}}">
+      <text>暂无订单</text>
+    </view>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="bottom-nav">
+    <view class="nav-item active">
+      <text class="nav-icon">📋</text>
+      <text>订单</text>
+    </view>
+    <view class="nav-item" bindtap="goProducts">
+      <text class="nav-icon">🍜</text>
+      <text>商品</text>
+    </view>
+    <view class="nav-item" bindtap="goStats">
+      <text class="nav-icon">📊</text>
+      <text>数据</text>
+    </view>
+    <view class="nav-item" bindtap="goSettings">
+      <text class="nav-icon">⚙️</text>
+      <text>设置</text>
+    </view>
+  </view>
+
+  <!-- 销售报表弹窗 -->
+  <view class="report-mask" wx:if="{{showReport}}" bindtap="closeReport"></view>
+  <view class="report-modal" wx:if="{{showReport}}">
+    <view class="report-title">今日销售报表</view>
+    <view class="report-summary">
+      <view class="summary-item">
+        <text class="summary-label">订单数</text>
+        <text class="summary-value">{{reportData.orderCount}} 单</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">总营业额</text>
+        <text class="summary-value highlight">¥{{reportData.totalAmount}}</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">已收款</text>
+        <text class="summary-value">¥{{reportData.paidAmount}}</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">待收款</text>
+        <text class="summary-value {{reportData.unpaidAmount > 0 ? 'warning' : ''}}">¥{{reportData.unpaidAmount}}</text>
+      </view>
+    </view>
+    <view class="report-rank" wx:if="{{reportData.salesRank.length > 0 || reportData.allSalesRank.length > 0}}">
+      <view class="rank-header">
+        <text class="rank-title">{{rankType === 'today' ? '今日排行' : '总排行'}}</text>
+        <text class="rank-switch" bindtap="switchRankType">切换{{rankType === 'today' ? '总排行' : '今日'}}</text>
+      </view>
+      <view class="rank-item" wx:for="{{rankType === 'today' ? reportData.salesRank : reportData.allSalesRank}}" wx:key="name">
+        <text class="rank-no">{{index + 1}}</text>
+        <text class="rank-name">{{item.name}}</text>
+        <text class="rank-qty">{{item.quantity}}份</text>
+        <text class="rank-amount">¥{{item.amount}}</text>
+      </view>
+    </view>
+    <view class="report-close" bindtap="closeReport">关闭</view>
+  </view>
+</view>

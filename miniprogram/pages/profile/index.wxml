@@ -1,0 +1,46 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="avatar">
+      <open-data type="userAvatarUrl"></open-data>
+    </view>
+    <view class="user-info">
+      <view class="nickname-row">
+        <text class="nickname">微信用户</text>
+        <text class="owner-badge" wx:if="{{isOwner}}">老板</text>
+      </view>
+      <text class="order-stat">已下单 {{orderCount}} 次</text>
+    </view>
+  </view>
+
+  <!-- 菜单列表 -->
+  <view class="menu-card">
+    <view class="menu-item" bindtap="goOrders">
+      <view class="menu-left">
+        <text class="menu-icon">📋</text>
+        <text class="menu-text">我的订单</text>
+      </view>
+      <text class="menu-arrow">></text>
+    </view>
+
+    <view class="menu-item" bindtap="contactShop">
+      <view class="menu-left">
+        <text class="menu-icon">📞</text>
+        <text class="menu-text">联系商家</text>
+      </view>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 商家入口 -->
+  <view class="admin-card" bindtap="goAdmin">
+    <view class="admin-left">
+      <text class="admin-icon">🏪</text>
+      <view class="admin-info">
+        <text class="admin-title">{{isOwner ? '进入管理后台' : '商家管理后台'}}</text>
+        <text class="admin-desc">{{isOwner ? '管理订单、商品、设置' : '我是老板，进入管理'}}</text>
+      </view>
+    </view>
+    <text class="menu-arrow">></text>
+  </view>
+</view>

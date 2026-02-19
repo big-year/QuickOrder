@@ -1,0 +1,108 @@
+<view class="container">
+  <!-- 商品列表 -->
+  <view class="product-list">
+    <view class="product-card card" wx:for="{{products}}" wx:key="_id">
+      <image class="product-image" src="{{item.image || '/images/default.png'}}" mode="aspectFill"></image>
+      <view class="product-info">
+        <view class="product-name">{{item.name}}</view>
+        <view class="product-meta">
+          <text class="product-price">¥{{item.price}}</text>
+          <text class="product-sales">销量 {{item.sales || 0}}</text>
+          <text class="product-stock {{item.stock >= 0 && item.stock <= 5 ? 'low' : ''}}" wx:if="{{item.stock >= 0}}">库存 {{item.stock}}</text>
+        </view>
+        <view class="product-specs" wx:if="{{item.specs && item.specs.length > 0}}">
+          <text wx:for="{{item.specs}}" wx:key="index" wx:for-item="spec" class="spec-tag">{{spec.name}}{{spec.price > 0 ? '+' + spec.price : ''}}</text>
+        </view>
+      </view>
+      <view class="product-actions">
+        <switch checked="{{item.status === 1}}" bindchange="toggleStatus" data-id="{{item._id}}" data-status="{{item.status}}" />
+        <text class="status-text">{{item.status === 1 ? '上架' : '下架'}}</text>
+      </view>
+      <view class="quick-actions">
+        <view class="btn-soldout" bindtap="soldOut" data-id="{{item._id}}" wx:if="{{item.status === 1}}">售罄</view>
+        <view class="btn-restock" bindtap="restock" data-id="{{item._id}}">+10</view>
+        <view class="btn-edit" bindtap="editProduct" data-product="{{item}}">编辑</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{products.length === 0}}">
+    <text>暂无商品，点击下方添加</text>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="btn-add" bindtap="addProduct">+ 添加商品</view>
+
+  <!-- 编辑弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal"></view>
+  <view class="modal" wx:if="{{showModal}}">
+    <view class="modal-title">{{editingProduct._id ? '编辑商品' : '添加商品'}}</view>
+
+    <view class="form-item">
+      <text class="form-label">商品图片</text>
+      <view class="image-upload" bindtap="chooseImage">
+        <image wx:if="{{editingProduct.image}}" src="{{editingProduct.image}}" mode="aspectFill"></image>
+        <text wx:else>+ 上传图片</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">商品名称</text>
+      <input class="form-input" placeholder="请输入商品名称" value="{{editingProduct.name}}" bindinput="onNameInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">价格（元）</text>
+      <input class="form-input" type="digit" placeholder="请输入价格" value="{{editingProduct.price}}" bindinput="onPriceInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">库存数量</text>
+      <input class="form-input" type="number" placeholder="留空表示不限库存" value="{{editingProduct.stock >= 0 ? editingProduct.stock : ''}}" bindinput="onStockInput" />
+      <view class="stock-tip">设置后卖完自动下架，留空则不限制</view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">规格选项（可选）</text>
+      <view class="spec-list" wx:if="{{editingProduct.specs && editingProduct.specs.length > 0}}">
+        <view class="spec-item" wx:for="{{editingProduct.specs}}" wx:key="index">
+          <text>{{item.name}} {{item.price > 0 ? '+¥' + item.price : '免费'}}</text>
+          <text class="spec-remove" bindtap="removeSpec" data-index="{{index}}">×</text>
+        </view>
+      </view>
+      <view class="spec-add">
+        <input class="form-input spec-name-input" placeholder="规格名称" value="{{specNameInput}}" bindinput="onSpecNameInput" />
+        <input class="form-input spec-price-input" type="digit" placeholder="加价" value="{{specPriceInput}}" bindinput="onSpecPriceInput" />
+        <view class="btn-spec-add" bindtap="addSpec">添加</view>
+      </view>
+      <view class="spec-tip">如：加蛋 加价2元</view>
+    </view>
+
+    <view class="modal-buttons">
+      <view class="btn-cancel" bindtap="closeModal">取消</view>
+      <view class="btn-save" bindtap="saveProduct">保存</view>
+    </view>
+
+    <view class="btn-delete" wx:if="{{editingProduct._id}}" bindtap="deleteProduct">删除此商品</view>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="bottom-nav">
+    <view class="nav-item" bindtap="goOrders">
+      <text class="nav-icon">📋</text>
+      <text>订单</text>
+    </view>
+    <view class="nav-item active">
+      <text class="nav-icon">🍜</text>
+      <text>商品</text>
+    </view>
+    <view class="nav-item" bindtap="goStats">
+      <text class="nav-icon">📊</text>
+      <text>数据</text>
+    </view>
+    <view class="nav-item" bindtap="goSettings">
+      <text class="nav-icon">⚙️</text>
+      <text>设置</text>
+    </view>
+  </view>
+</view>

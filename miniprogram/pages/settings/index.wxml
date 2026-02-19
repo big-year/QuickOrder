@@ -1,0 +1,233 @@
+<view class="container">
+  <view class="card">
+    <view class="form-item">
+      <text class="form-label">店铺名称</text>
+      <input class="form-input" placeholder="请输入店铺名称" value="{{shopName}}" bindinput="onNameInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">店铺Logo（选填）</text>
+      <view class="logo-upload" wx:if="{{!logo}}" bindtap="uploadLogo">
+        <text class="logo-placeholder">+ 上传Logo</text>
+      </view>
+      <view class="logo-preview" wx:else>
+        <image src="{{logo}}" mode="aspectFill" bindtap="previewImage" data-url="{{logo}}"></image>
+        <text class="logo-delete" bindtap="deleteImage" data-field="logo">删除</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">店铺公告（选填）</text>
+      <textarea class="form-textarea" placeholder="显示在点餐页顶部" value="{{announcement}}" bindinput="onAnnouncementInput" maxlength="100"></textarea>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">管理密码</text>
+      <view class="password-wrap">
+        <text class="password-hint">******</text>
+        <text class="password-change" bindtap="showChangePassword">修改密码</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">联系电话（选填）</text>
+      <input class="form-input" type="number" placeholder="顾客可见" value="{{phone}}" bindinput="onPhoneInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">店铺地址（选填）</text>
+      <input class="form-input" placeholder="顾客可见" value="{{address}}" bindinput="onAddressInput" />
+    </view>
+  </view>
+
+  <!-- 资质证照 -->
+  <view class="card">
+    <view class="section-title">资质证照（选填，顾客可查看）</view>
+
+    <view class="license-item">
+      <text class="license-label">营业执照</text>
+      <view class="license-upload" wx:if="{{!license}}" bindtap="uploadLicense">
+        <text>+ 上传</text>
+      </view>
+      <view class="license-preview" wx:else>
+        <image src="{{license}}" mode="aspectFill" bindtap="previewImage" data-url="{{license}}"></image>
+        <text class="license-delete" bindtap="deleteImage" data-field="license">删除</text>
+      </view>
+    </view>
+
+    <view class="license-item">
+      <text class="license-label">食品经营许可证</text>
+      <view class="license-upload" wx:if="{{!foodLicense}}" bindtap="uploadFoodLicense">
+        <text>+ 上传</text>
+      </view>
+      <view class="license-preview" wx:else>
+        <image src="{{foodLicense}}" mode="aspectFill" bindtap="previewImage" data-url="{{foodLicense}}"></image>
+        <text class="license-delete" bindtap="deleteImage" data-field="foodLicense">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 支付设置 -->
+  <view class="card">
+    <view class="section-title">支付设置</view>
+    <view class="switch-item" bindtap="togglePay">
+      <text>启用微信支付</text>
+      <switch checked="{{enablePay}}" color="#ff6b35" />
+    </view>
+    <view class="pay-tip" wx:if="{{!enablePay}}">关闭时顾客到店付款，老板手动确认</view>
+    <view class="pay-tip" wx:else>已启用在线支付</view>
+  </view>
+
+  <!-- 营业设置 -->
+  <view class="card">
+    <view class="section-title">营业设置</view>
+    <view class="form-item">
+      <text class="form-label">营业日切换时间</text>
+      <picker mode="time" value="{{dayChangeTime}}" bindchange="onDayChangeTimeChange">
+        <view class="form-input picker-value">{{dayChangeTime || '04:00'}}</view>
+      </picker>
+    </view>
+    <view class="pay-tip">适合夜市等跨天营业，该时间后的订单算新一天</view>
+  </view>
+
+  <!-- 订单提醒设置 -->
+  <view class="card">
+    <view class="section-title">订单提醒</view>
+    <view class="switch-item" bindtap="toggleSound">
+      <text>新订单声音提醒</text>
+      <switch checked="{{newOrderSound}}" color="#ff6b35" />
+    </view>
+    <view class="switch-item" bindtap="toggleAutoRefresh">
+      <text>自动刷新订单</text>
+      <switch checked="{{autoRefresh}}" color="#ff6b35" />
+    </view>
+  </view>
+
+  <!-- 离线通知设置 -->
+  <view class="card">
+    <view class="section-title">离线订单通知</view>
+    <view class="notify-tip">不在小程序时，有新订单会收到微信消息提醒</view>
+    <view class="form-item">
+      <text class="form-label">老板通知模板ID</text>
+      <input class="form-input" placeholder="新订单提醒模板" value="{{notifyTemplateId}}" bindinput="onTemplateIdInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">顾客通知模板ID</text>
+      <input class="form-input" placeholder="下单成功提醒模板" value="{{userNotifyTemplateId}}" bindinput="onUserTemplateIdInput" />
+    </view>
+    <view class="notify-help">
+      <text>获取方式：微信公众平台 → 订阅消息 → 我的模板 → 选用模板</text>
+    </view>
+    <view class="subscribe-btn {{notifyEnabled ? 'subscribed' : ''}}" bindtap="subscribeNotify">
+      {{notifyEnabled ? '已订阅' + notifyCount + '次（点击续订）' : '订阅新订单通知'}}
+    </view>
+    <view class="notify-help" wx:if="{{notifyEnabled}}">
+      <text>每点一次可收到1条通知，用完需续订</text>
+    </view>
+  </view>
+
+  <!-- 营销活动 -->
+  <view class="card">
+    <view class="section-title">营销活动</view>
+
+    <!-- 满减活动 -->
+    <view class="promo-item">
+      <view class="promo-header" bindtap="togglePromo" data-type="fullReduce">
+        <text>满减活动</text>
+        <switch checked="{{promo.fullReduce.enabled}}" color="#ff6b35" />
+      </view>
+      <view class="promo-config" wx:if="{{promo.fullReduce.enabled}}">
+        <view class="promo-row">
+          <text>满</text>
+          <input type="digit" value="{{promo.fullReduce.threshold}}" bindinput="onPromoInput" data-type="fullReduce" data-field="threshold" />
+          <text>元减</text>
+          <input type="digit" value="{{promo.fullReduce.discount}}" bindinput="onPromoInput" data-type="fullReduce" data-field="discount" />
+          <text>元</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 第二份半价 -->
+    <view class="promo-item">
+      <view class="promo-header" bindtap="togglePromo" data-type="secondHalf">
+        <text>第二份半价</text>
+        <switch checked="{{promo.secondHalf.enabled}}" color="#ff6b35" />
+      </view>
+      <view class="promo-tip" wx:if="{{promo.secondHalf.enabled}}">同一商品第二份享半价</view>
+    </view>
+
+    <!-- 新客立减 -->
+    <view class="promo-item">
+      <view class="promo-header" bindtap="togglePromo" data-type="newUser">
+        <text>新客立减</text>
+        <switch checked="{{promo.newUser.enabled}}" color="#ff6b35" />
+      </view>
+      <view class="promo-config" wx:if="{{promo.newUser.enabled}}">
+        <view class="promo-row">
+          <text>首单立减</text>
+          <input type="digit" value="{{promo.newUser.discount}}" bindinput="onPromoInput" data-type="newUser" data-field="discount" />
+          <text>元</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="btn-primary" bindtap="saveSettings">保存设置</view>
+
+  <view class="card qrcode-section">
+    <view class="section-title">点餐二维码</view>
+    <view class="qrcode-placeholder" bindtap="showQrcode">
+      <text>点击查看说明</text>
+    </view>
+    <view class="qrcode-tip">顾客扫此码进入点餐页面</view>
+  </view>
+
+  <view class="logout-btn" bindtap="logout">退出登录</view>
+
+  <!-- 修改密码弹窗 -->
+  <view class="modal-mask" wx:if="{{showPasswordModal}}" bindtap="closePasswordModal"></view>
+  <view class="password-modal" wx:if="{{showPasswordModal}}">
+    <view class="modal-header">
+      <text class="modal-title">修改密码</text>
+      <text class="modal-close" bindtap="closePasswordModal">×</text>
+    </view>
+    <view class="modal-body">
+      <view class="form-item">
+        <text class="form-label">原密码</text>
+        <input class="form-input" type="text" password="{{true}}" placeholder="请输入原密码" value="{{oldPassword}}" bindinput="onOldPasswordInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">新密码</text>
+        <input class="form-input" type="text" password="{{true}}" placeholder="请输入新密码（至少4位）" value="{{newPassword}}" bindinput="onNewPasswordInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">确认密码</text>
+        <input class="form-input" type="text" password="{{true}}" placeholder="请再次输入新密码" value="{{confirmPassword}}" bindinput="onConfirmPasswordInput" />
+      </view>
+    </view>
+    <view class="modal-footer">
+      <view class="btn-cancel" bindtap="closePasswordModal">取消</view>
+      <view class="btn-confirm" bindtap="changePassword">确认修改</view>
+    </view>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="bottom-nav">
+    <view class="nav-item" bindtap="goOrders">
+      <text class="nav-icon">📋</text>
+      <text>订单</text>
+    </view>
+    <view class="nav-item" bindtap="goProducts">
+      <text class="nav-icon">🍜</text>
+      <text>商品</text>
+    </view>
+    <view class="nav-item" bindtap="goStats">
+      <text class="nav-icon">📊</text>
+      <text>数据</text>
+    </view>
+    <view class="nav-item active">
+      <text class="nav-icon">⚙️</text>
+      <text>设置</text>
+    </view>
+  </view>
+</view>

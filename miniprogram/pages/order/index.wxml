@@ -1,0 +1,82 @@
+<view class="page">
+  <!-- 确认订单 -->
+  <block wx:if="{{orderStatus === 'confirm'}}">
+    <!-- 取餐信息 -->
+    <view class="card">
+      <view class="card-title">取餐信息</view>
+      <view class="info-row">
+        <text class="info-label">取餐方式</text>
+        <view class="pickup-options">
+          <text class="pickup-option {{pickupMethod === 'self' ? 'active' : ''}}" bindtap="selectPickup" data-method="self">到店自取</text>
+          <text class="pickup-option {{pickupMethod === 'dine' ? 'active' : ''}}" bindtap="selectPickup" data-method="dine">堂食</text>
+        </view>
+      </view>
+      <view class="info-row">
+        <text class="info-label">订单备注</text>
+      </view>
+      <textarea class="remark-input" placeholder="点击填写备注(如:多点醋、少放辣)" bindinput="onRemarkInput" value="{{remark}}"></textarea>
+    </view>
+
+    <!-- 订单明细 -->
+    <view class="card">
+      <view class="card-title">订单明细</view>
+      <view class="order-items">
+        <view class="order-item" wx:for="{{cartList}}" wx:key="index">
+          <view class="item-left">
+            <image class="item-image" src="{{item.image || '/images/default.png'}}" mode="aspectFill"></image>
+            <view class="item-info">
+              <text class="item-name">{{item.name}}{{item.specName ? '（' + item.specName + '）' : ''}}</text>
+              <text class="item-qty">x{{item.quantity}}</text>
+            </view>
+          </view>
+          <text class="item-price">¥{{item.price * item.quantity}}</text>
+        </view>
+      </view>
+      <view class="order-total">
+        <text>合计金额</text>
+        <text class="total-price">¥{{cartTotal}}</text>
+      </view>
+      <view class="order-discount" wx:if="{{discount > 0}}">
+        <text class="discount-label">{{discountText}}</text>
+        <text class="discount-price">-¥{{discount}}</text>
+      </view>
+      <view class="order-final" wx:if="{{discount > 0}}">
+        <text>实付金额</text>
+        <text class="final-price">¥{{cartTotal - discount}}</text>
+      </view>
+    </view>
+
+    <!-- 底部提交按钮 -->
+    <view class="submit-bar">
+      <view class="submit-btn" bindtap="submitOrder">
+        <text>{{enablePay ? '微信支付' : '确认下单'}}</text>
+        <text class="submit-price">¥{{cartTotal - discount}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 下单成功 -->
+  <block wx:if="{{orderStatus === 'success'}}">
+    <view class="success-page">
+      <view class="success-icon-wrap">
+        <text class="success-icon">✓</text>
+      </view>
+      <text class="success-title">下单成功</text>
+
+      <view class="pickup-card">
+        <text class="pickup-label">取餐号</text>
+        <text class="pickup-number">{{pickupNo}}</text>
+        <text class="pickup-tip">请留意叫号取餐</text>
+      </view>
+
+      <view class="pay-notice" wx:if="{{!enablePay}}">
+        <text>请到店付款 ¥{{cartTotal - discount}}</text>
+      </view>
+
+      <view class="success-actions">
+        <view class="action-btn primary" bindtap="goBack">继续点餐</view>
+        <view class="action-btn" bindtap="viewOrders">查看订单</view>
+      </view>
+    </view>
+  </block>
+</view>
